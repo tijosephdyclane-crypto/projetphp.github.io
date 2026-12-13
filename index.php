@@ -26,13 +26,14 @@ if ($res_hab) {
     }
 }
 
-$sql = "SELECT e.id, e.nom_commun, e.nom_scientifique, e.groupe, e.statut_protection, e.description,
+$sql = "SELECT e.id, e.nom_commun, e.nom_scientifique, e.groupe, e.statut_protection, e.description, e.image_url,
                GROUP_CONCAT(DISTINCT h2.nom ORDER BY h2.nom SEPARATOR ', ') AS liste_habitats
         FROM especes e
         LEFT JOIN espece_habitat eh1 ON eh1.espece_id = e.id
         LEFT JOIN espece_habitat eh2 ON eh2.espece_id = e.id
         LEFT JOIN habitats h2 ON h2.id = eh2.habitat_id
         WHERE 1 = 1";
+
 
 if ($groupe_filtre !== '') {
     $sql .= " AND e.groupe = ?";
@@ -115,6 +116,18 @@ mysqli_close($conn);
             <?php else: ?>
                 <?php foreach ($especes as $esp): ?>
                     <article>
+                        <?php
+                        $chemin_photo = '';
+                        if (isset($esp['image_url'])) {
+                            $chemin_photo = trim($esp['image_url']);
+                        }
+                        if ($chemin_photo !== '' && strpos($chemin_photo, 'assets/images/') === 0 && file_exists(__DIR__ . '/' . $chemin_photo)):
+                        ?>
+                            <img class="photo-espece"
+                                 src="<?php echo htmlspecialchars($chemin_photo, ENT_QUOTES, 'UTF-8'); ?>"
+                                 alt="<?php echo htmlspecialchars($esp['nom_commun'], ENT_QUOTES, 'UTF-8'); ?>">
+                        <?php endif; ?>
+
                         <h2><?php echo htmlspecialchars($esp['nom_commun'], ENT_QUOTES, 'UTF-8'); ?></h2>
                         <p><em><?php echo htmlspecialchars($esp['nom_scientifique'], ENT_QUOTES, 'UTF-8'); ?></em></p>
                         <p>
