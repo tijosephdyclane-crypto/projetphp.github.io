@@ -83,66 +83,84 @@ try {
 
     if ((int) $count_row['total'] === 0) {
         $especes = [
-            [
-                'Ibis rouge',
-                'Eudocimus ruber',
-                'oiseau',
-                'Protégé',
-                'Échassier emblématique du littoral guyanais, observable en groupes dans les vasières et mangroves.',
-                ['Mangrove', 'Savane côtière']
-            ],
-            [
-                'Tortue luth',
-                'Dermochelys coriacea',
-                'reptile',
-                'Protégé',
-                'Plus grande tortue marine au monde, venant pondre sur les plages du littoral comme à Awala-Yalimapo.',
-                ['Plage de ponte']
-            ],
-            [
-                'Morpho bleu',
-                'Morpho menelaus',
-                'insecte',
-                'Surveillé',
-                'Papillon diurne aux ailes bleu métallique, fréquent le long des layons forestiers et des criques.',
-                ['Forêt primaire', 'Crique']
-            ],
-            [
-                'Fromager',
-                'Ceiba pentandra',
-                'flore',
-                'Patrimonial',
-                'Arbre géant à contreforts imposants, repère majeur de la canopée en forêt primaire.',
-                ['Forêt primaire']
-            ]
-        ];
+    [
+        'Ibis rouge',
+        'Eudocimus ruber',
+        'oiseau',
+        'Protégé',
+        'Échassier emblématique du littoral guyanais, observable en groupes dans les vasières et mangroves.',
+        'assets/images/ibis-rouge.jpg',
+        ['Mangrove', 'Savane côtière']
+    ],
+    [
+        'Tortue luth',
+        'Dermochelys coriacea',
+        'reptile',
+        'Protégé',
+        'Plus grande tortue marine au monde, venant pondre sur les plages du littoral comme à Awala-Yalimapo.',
+        'assets/images/tortue-luth.jpg',
+        ['Plage de ponte']
+    ],
+    [
+        'Morpho bleu',
+        'Morpho menelaus',
+        'insecte',
+        'Surveillé',
+        'Papillon diurne aux ailes bleu métallique, fréquent le long des layons forestiers et des criques.',
+        'assets/images/morpho-bleu.jpg',
+        ['Forêt primaire', 'Crique']
+    ],
+    [
+        'Fromager',
+        'Ceiba pentandra',
+        'flore',
+        'Patrimonial',
+        'Arbre géant à contreforts imposants, repère majeur de la canopée en forêt primaire.',
+        'assets/images/fromager.jpg',
+        ['Forêt primaire']
+    ]
+];
 
-        $stmt_esp = mysqli_prepare(
-            $conn,
-            "INSERT INTO especes (nom_commun, nom_scientifique, groupe, statut_protection, description) VALUES (?, ?, ?, ?, ?)"
-        );
-        $stmt_lien = mysqli_prepare(
-            $conn,
-            "INSERT IGNORE INTO espece_habitat (espece_id, habitat_id) VALUES (?, ?)"
-        );
+$stmt_esp = mysqli_prepare(
+    $conn,
+    "INSERT INTO especes (nom_commun, nom_scientifique, groupe, statut_protection, description, image_url) VALUES (?, ?, ?, ?, ?, ?)"
+);
+$stmt_lien = mysqli_prepare(
+    $conn,
+    "INSERT IGNORE INTO espece_habitat (espece_id, habitat_id) VALUES (?, ?)"
+);
 
-        foreach ($especes as $esp) {
-            mysqli_stmt_bind_param($stmt_esp, 'sssss', $esp[0], $esp[1], $esp[2], $esp[3], $esp[4]);
-            mysqli_stmt_execute($stmt_esp);
-            $espece_id = (int) mysqli_insert_id($conn);
+foreach ($especes as $esp) {
+    mysqli_stmt_bind_param($stmt_esp, 'ssssss', $esp[0], $esp[1], $esp[2], $esp[3], $esp[4], $esp[5]);
+    mysqli_stmt_execute($stmt_esp);
+    $espece_id = (int) mysqli_insert_id($conn);
 
-            foreach ($esp[5] as $nom_hab) {
-                if (isset($habitat_ids[$nom_hab])) {
-                    $hab_id = $habitat_ids[$nom_hab];
-                    mysqli_stmt_bind_param($stmt_lien, 'ii', $espece_id, $hab_id);
-                    mysqli_stmt_execute($stmt_lien);
-                }
-            }
+    foreach ($esp[6] as $nom_hab) {
+        if (isset($habitat_ids[$nom_hab])) {
+            $hab_id = $habitat_ids[$nom_hab];
+            mysqli_stmt_bind_param($stmt_lien, 'ii', $espece_id, $hab_id);
+            mysqli_stmt_execute($stmt_lien);
         }
-
-        mysqli_stmt_close($stmt_esp);
-        mysqli_stmt_close($stmt_lien);
     }
+}
+
+mysqli_stmt_close($stmt_esp);
+mysqli_stmt_close($stmt_lien);
+
+    }
+    $images_depart = [
+    'Ibis rouge' => 'assets/images/ibis-rouge.jpg',
+    'Tortue luth' => 'assets/images/tortue-luth.jpg',
+    'Morpho bleu' => 'assets/images/morpho-bleu.jpg',
+    'Fromager' => 'assets/images/fromager.jpg'
+];
+
+$stmt_img = mysqli_prepare($conn, "UPDATE especes SET image_url = ? WHERE nom_commun = ? AND (image_url IS NULL OR image_url = '')");
+foreach ($images_depart as $nom_esp => $chemin_img) {
+    mysqli_stmt_bind_param($stmt_img, 'ss', $chemin_img, $nom_esp);
+    mysqli_stmt_execute($stmt_img);
+}
+mysqli_stmt_close($stmt_img);
 
     mysqli_close($conn);
     echo 'Installation terminée. Compte admin : admin@faune-guyane.local / AdminGuyane2026!';
