@@ -19,6 +19,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $groupe = $_POST['groupe'];
         $statut = trim($_POST['statut_protection']);
         $description = trim($_POST['description']);
+        $image_url = '';
+        if (isset($_POST['image_url'])) {
+            $image_url = trim($_POST['image_url']);
+        }
         $habitats_choisis = [];
         if (isset($_POST['habitats']) && is_array($_POST['habitats'])) {
             $habitats_choisis = $_POST['habitats'];
@@ -28,9 +32,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($action === 'ajouter') {
                 $stmt = mysqli_prepare(
                     $conn,
-                    "INSERT INTO especes (nom_commun, nom_scientifique, groupe, statut_protection, description) VALUES (?, ?, ?, ?, ?)"
+                    "INSERT INTO especes (nom_commun, nom_scientifique, groupe, statut_protection, description, image_url) VALUES (?, ?, ?, ?, ?, ?)"
                 );
-                mysqli_stmt_bind_param($stmt, 'sssss', $nom_commun, $nom_scientifique, $groupe, $statut, $description);
+                mysqli_stmt_bind_param($stmt, 'ssssss', $nom_commun, $nom_scientifique, $groupe, $statut, $description, $image_url);
                 mysqli_stmt_execute($stmt);
                 $espece_id = (int) mysqli_insert_id($conn);
                 mysqli_stmt_close($stmt);
@@ -39,9 +43,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $espece_id = (int) $_POST['id'];
                 $stmt = mysqli_prepare(
                     $conn,
-                    "UPDATE especes SET nom_commun = ?, nom_scientifique = ?, groupe = ?, statut_protection = ?, description = ? WHERE id = ?"
+                    "UPDATE especes SET nom_commun = ?, nom_scientifique = ?, groupe = ?, statut_protection = ?, description = ?, image_url = ? WHERE id = ?"
                 );
-                mysqli_stmt_bind_param($stmt, 'sssssi', $nom_commun, $nom_scientifique, $groupe, $statut, $description, $espece_id);
+                mysqli_stmt_bind_param($stmt, 'ssssssi', $nom_commun, $nom_scientifique, $groupe, $statut, $description, $image_url, $espece_id);
                 mysqli_stmt_execute($stmt);
                 mysqli_stmt_close($stmt);
 
@@ -135,6 +139,7 @@ mysqli_close($conn);
                     <?php endforeach; ?>
                 </select>
                 <input type="text" name="statut_protection" placeholder="Statut (ex. Protégé)" required>
+                <input type="text" name="image_url" placeholder="assets/images/nom-fichier.jpg">
                 <textarea name="description" rows="3" placeholder="Description" required></textarea>
                 <div>
                     <?php foreach ($habitats as $hab): ?>
@@ -149,6 +154,12 @@ mysqli_close($conn);
         </section>
 
         <?php foreach ($especes as $esp): ?>
+            <?php
+            $image_actuelle = '';
+            if (isset($esp['image_url'])) {
+                $image_actuelle = $esp['image_url'];
+            }
+            ?>
             <section class="carte">
                 <form method="post" action="especes.php">
                     <input type="hidden" name="id" value="<?php echo (int) $esp['id']; ?>">
@@ -163,6 +174,7 @@ mysqli_close($conn);
                         <?php endforeach; ?>
                     </select>
                     <input type="text" name="statut_protection" value="<?php echo htmlspecialchars($esp['statut_protection'], ENT_QUOTES, 'UTF-8'); ?>" required>
+                    <input type="text" name="image_url" value="<?php echo htmlspecialchars($image_actuelle, ENT_QUOTES, 'UTF-8'); ?>" placeholder="assets/images/nom-fichier.jpg">
                     <textarea name="description" rows="2" required><?php echo htmlspecialchars($esp['description'], ENT_QUOTES, 'UTF-8'); ?></textarea>
                     <div>
                         <?php foreach ($habitats as $hab): ?>
