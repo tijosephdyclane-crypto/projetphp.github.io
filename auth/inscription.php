@@ -59,33 +59,44 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inscription - Faune &amp; Flore de Guyane</title>
+    <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-    <h1>Inscription</h1>
-    <nav>
-        <a href="../index.php">Espèces</a>
-        <a href="connexion.php">Connexion</a>
-    </nav>
+    <header>
+        <h1>Inscription</h1>
+        <nav>
+            <a href="../index.php">Espèces</a>
+            <a href="../carnet.php">Mon carnet</a>
+            <a href="connexion.php">Connexion</a>
+            <a href="../admin/index.php">Administration</a>
+        </nav>
+    </header>
 
-    <?php if ($erreur !== ''): ?>
-        <p><strong><?php echo htmlspecialchars($erreur, ENT_QUOTES, 'UTF-8'); ?></strong></p>
-    <?php endif; ?>
-    <?php if ($succes !== ''): ?>
-        <p><strong><?php echo htmlspecialchars($succes, ENT_QUOTES, 'UTF-8'); ?></strong></p>
-    <?php endif; ?>
+    <main>
+        <?php if ($erreur !== ''): ?>
+            <p class="message"><?php echo htmlspecialchars($erreur, ENT_QUOTES, 'UTF-8'); ?></p>
+        <?php endif; ?>
+        <?php if ($succes !== ''): ?>
+            <p class="message"><?php echo htmlspecialchars($succes, ENT_QUOTES, 'UTF-8'); ?></p>
+        <?php endif; ?>
 
-    <form method="post" action="inscription.php">
-        <label for="nom">Nom :</label>
-        <input type="text" id="nom" name="nom" required>
+        <div class="carte">
+            <h2>Créer un compte membre</h2>
+            <form method="post" action="inscription.php">
+                <label for="nom">Nom :</label>
+                <input type="text" id="nom" name="nom" required>
 
-        <label for="email">E-mail :</label>
-        <input type="email" id="email" name="email" required>
+                <label for="email">E-mail :</label>
+                <input type="email" id="email" name="email" required>
 
-        <label for="mot_de_passe">Mot de passe :</label>
-        <input type="password" id="mot_de_passe" name="mot_de_passe" required>
+                <label for="mot_de_passe">Mot de passe (6 caractères minimum) :</label>
+                <input type="password" id="mot_de_passe" name="mot_de_passe" minlength="6" required>
 
-        <button type="submit">Créer mon compte</button>
-    </form>
+                <button type="submit">Créer mon compte</button>
+            </form>
+        </div>
+    </main>
 </body>
 </html>

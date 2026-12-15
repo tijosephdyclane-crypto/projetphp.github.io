@@ -31,14 +31,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Supprimer mon compte - Faune &amp; Flore de Guyane</title>
+    <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-    <h1>Supprimer mon compte</h1>
-    <p>Cette action est définitive.</p>
-    <form method="post" action="supprimer_compte.php">
-        <button type="submit">Confirmer la suppression</button>
-    </form>
-    <p><a href="../index.php">Annuler</a></p>
+    <header>
+        <h1>Supprimer mon compte</h1>
+        <nav>
+            <a href="../index.php">Espèces</a>
+            <a href="../carnet.php">Mon carnet</a>
+            <a href="connexion.php">Mon compte</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="carte">
+            <h2>Confirmation requise</h2>
+            <p>La suppression du compte <strong><?php echo htmlspecialchars($_SESSION['email'], ENT_QUOTES, 'UTF-8'); ?></strong> est définitive.</p>
+            <form method="post" action="supprimer_compte.php">
+                <button type="submit" name="action" value="supprimer">Confirmer la suppression</button>
+            </form>
+            <p><a href="../index.php">Annuler et revenir aux espèces</a></p>
+        </div>
+    </main>
 </body>
 </html>

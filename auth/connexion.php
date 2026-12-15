@@ -48,35 +48,49 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connexion - Faune &amp; Flore de Guyane</title>
+    <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-    <h1>Connexion</h1>
-    <nav>
-        <a href="../index.php">Espèces</a>
-        <a href="inscription.php">Inscription</a>
-    </nav>
+    <header>
+        <h1>Connexion</h1>
+        <nav>
+            <a href="../index.php">Espèces</a>
+            <a href="../carnet.php">Mon carnet</a>
+            <a href="inscription.php">Inscription</a>
+            <a href="../admin/index.php">Administration</a>
+        </nav>
+    </header>
 
-    <?php if (est_connecte()): ?>
-        <p>Connecté en tant que <?php echo htmlspecialchars($_SESSION['nom'], ENT_QUOTES, 'UTF-8'); ?>.</p>
-        <p>
-            <a href="deconnexion.php">Se déconnecter</a> |
-            <a href="supprimer_compte.php">Supprimer mon compte</a>
-        </p>
-    <?php endif; ?>
+    <main>
+        <?php if ($erreur !== ''): ?>
+            <p class="message"><?php echo htmlspecialchars($erreur, ENT_QUOTES, 'UTF-8'); ?></p>
+        <?php endif; ?>
 
-    <?php if ($erreur !== ''): ?>
-        <p><strong><?php echo htmlspecialchars($erreur, ENT_QUOTES, 'UTF-8'); ?></strong></p>
-    <?php endif; ?>
+        <?php if (est_connecte()): ?>
+            <div class="carte">
+                <h2>Session active</h2>
+                <p>Connecté en tant que <strong><?php echo htmlspecialchars($_SESSION['nom'], ENT_QUOTES, 'UTF-8'); ?></strong>.</p>
+                <p>
+                    <a href="deconnexion.php">Se déconnecter</a> |
+                    <a href="supprimer_compte.php">Supprimer mon compte</a>
+                </p>
+            </div>
+        <?php endif; ?>
 
-    <form method="post" action="connexion.php">
-        <label for="email">E-mail :</label>
-        <input type="email" id="email" name="email" required>
+        <div class="carte">
+            <h2>Accéder à mon compte</h2>
+            <form method="post" action="connexion.php">
+                <label for="email">E-mail :</label>
+                <input type="email" id="email" name="email" required>
 
-        <label for="mot_de_passe">Mot de passe :</label>
-        <input type="password" id="mot_de_passe" name="mot_de_passe" required>
+                <label for="mot_de_passe">Mot de passe :</label>
+                <input type="password" id="mot_de_passe" name="mot_de_passe" required>
 
-        <button type="submit">Se connecter</button>
-    </form>
+                <button type="submit">Se connecter</button>
+            </form>
+        </div>
+    </main>
 </body>
 </html>
