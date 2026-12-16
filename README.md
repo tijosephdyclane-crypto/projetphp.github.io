@@ -59,7 +59,7 @@ faune-flore-guyane/
 - **Administration protégée** : vérification de `$_SESSION['role'] === 'admin'` sur chaque page de `admin/`, avec CRUD complet sur les espèces, les habitats et les utilisateurs.
 
 
-##Fonctionnalité à implémenté 
+## Fonctionnalité à implémenté 
 
-- **récupération du mot de passe et réinitialisation du mot de passe
+- récupération du mot de passe et réinitialisation du mot de passe
 - 
