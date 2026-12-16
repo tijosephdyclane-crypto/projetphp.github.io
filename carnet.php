@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . 'db.php';
+require_once __DIR__ . '/config/db.php';
 
 $nom_cookie = 'carnet_observations';
 $duree_cookie = time() + (30 * 24 * 60 * 60);
