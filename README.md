@@ -57,3 +57,9 @@ faune-flore-guyane/
 - **Comptes utilisateurs** : inscription, connexion/déconnexion et suppression de compte (`password_hash` / `password_verify`).
 - **E-mails SMTP** : envoi procédural par socket (`fsockopen` dans `includes/smtp.php`, port `1025` par défaut pour un serveur SMTP local de test) à l'inscription et à la suppression de compte.
 - **Administration protégée** : vérification de `$_SESSION['role'] === 'admin'` sur chaque page de `admin/`, avec CRUD complet sur les espèces, les habitats et les utilisateurs.
+
+
+## Fonctionnalité à implémenté 
+
+- récupération du mot de passe et réinitialisation du mot de passe
+- faire en sorte que le compte admin@faune-guyane.local
