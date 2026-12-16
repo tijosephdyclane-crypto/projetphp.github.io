@@ -62,4 +62,4 @@ faune-flore-guyane/
 ## Fonctionnalité à implémenté 
 
 - récupération du mot de passe et réinitialisation du mot de passe
-- 
+- faire en sorte que le compte admin@faune-guyane.local
