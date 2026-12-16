@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/config/db.php';
 
-$nom_cookie = 'carnet_guyane';
+$nom_cookie = 'carnet_suriname';
 $duree_cookie = time() + (30 * 24 * 60 * 60);
 
 $carnet = [];
